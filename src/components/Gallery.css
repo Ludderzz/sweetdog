@@ -1,0 +1,232 @@
+.gallery {
+  padding: 120px 0;
+  background: var(--deep);
+}
+
+.gallery__header {
+  text-align: center;
+  margin-bottom: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.gallery__title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--white);
+}
+
+.gallery__title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--purple-light);
+}
+
+.gallery__subtitle {
+  font-size: 16px;
+  color: var(--grey-light);
+  max-width: 420px;
+}
+
+/* Grid */
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  grid-auto-flow: dense;
+}
+
+.gallery__item {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--card);
+  border: 1px solid var(--border);
+  aspect-ratio: 1 / 1;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+.gallery__item--large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.gallery__item--medium {
+  grid-row: span 2;
+}
+
+/* Real photo */
+.gallery__item-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  display: block;
+}
+
+/* Hover states */
+.gallery__item:hover {
+  transform: scale(1.02);
+  border-color: var(--purple-light);
+  box-shadow: 0 8px 40px rgba(155, 53, 212, 0.35);
+  z-index: 2;
+}
+
+.gallery__item:hover .gallery__item-img {
+  transform: scale(1.06);
+}
+
+.gallery__item:hover .gallery__item-overlay {
+  opacity: 1;
+}
+
+/* Overlay — sits on top of photo */
+.gallery__item-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(15, 5, 32, 0.92) 0%,
+    rgba(92, 31, 138, 0.5) 50%,
+    transparent 100%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.gallery__item-overlay-breed {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.2;
+}
+
+.gallery__item--large .gallery__item-overlay-breed {
+  font-size: 24px;
+}
+
+.gallery__item-overlay-service {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--purple-light);
+  margin-top: 5px;
+  padding: 3px 10px;
+  background: rgba(155, 53, 212, 0.25);
+  border: 1px solid rgba(155, 53, 212, 0.4);
+  border-radius: var(--radius-full);
+  display: inline-block;
+}
+
+/* Always-visible subtle gradient at bottom so you can tell it's a photo */
+.gallery__item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(10, 5, 20, 0.55), transparent);
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.gallery__item:hover::after {
+  opacity: 0;
+}
+
+/* Instagram CTA */
+.gallery__instagram-cta {
+  margin-top: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.gallery__instagram-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #515bd4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+}
+
+.gallery__instagram-text {
+  font-size: 14px;
+  color: var(--grey-light);
+  margin-bottom: 4px;
+}
+
+.gallery__instagram-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--purple-light);
+  transition: var(--transition);
+}
+
+.gallery__instagram-link:hover { color: var(--white); }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .gallery__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery__item--large {
+    grid-column: span 2;
+    grid-row: span 1;
+    aspect-ratio: 16 / 9;
+  }
+
+  .gallery__item--medium {
+    grid-row: span 1;
+  }
+
+  /* Always show overlay on mobile (no hover) */
+  .gallery__item-overlay {
+    opacity: 1;
+    background: linear-gradient(
+      to top,
+      rgba(15, 5, 32, 0.85) 0%,
+      transparent 60%
+    );
+  }
+
+  .gallery__item::after {
+    opacity: 0;
+  }
+}
